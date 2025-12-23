@@ -1,0 +1,268 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lintrip - 您的旅行夥伴</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f5f7fa;
+            font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
+        }
+
+        /* 側邊欄固定寬度 */
+        .sidebar {
+            width: 80px;
+            background: #fff;
+            min-height: 100vh;
+            border-right: 1px solid #eee;
+            position: fixed;
+            left: 0;
+            top: 60px;
+            z-index: 100;
+        }
+
+        .sidebar-item {
+            padding: 15px 0;
+            text-align: center;
+            color: #555;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+            .sidebar-item:hover, .sidebar-item.active {
+                color: #0066ff;
+                background-color: #f0f7ff;
+            }
+
+            .sidebar-item i {
+                display: block;
+                font-size: 20px;
+                margin-bottom: 5px;
+            }
+
+        /* 主內容區域位移 */
+        .main-content {
+            margin-left: 80px;
+            padding-top: 20px;
+        }
+
+        /* 藍色橫幅 */
+        .hero-banner {
+            background: linear-gradient(135deg, #0052cc 0%, #007bff 100%);
+            height: 320px;
+            border-radius: 16px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* 搜尋框重疊效果 */
+        .search-container {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            margin-top: -80px;
+            position: relative;
+            z-index: 10;
+            padding: 24px;
+        }
+
+        .search-nav-tabs {
+            border-bottom: none;
+            justify-content: center;
+            margin-bottom: 20px;
+            gap: 20px;
+        }
+
+            .search-nav-tabs .nav-link {
+                border: none;
+                color: #555;
+                font-weight: 600;
+                padding: 10px 20px;
+            }
+
+                .search-nav-tabs .nav-link.active {
+                    color: #0066ff;
+                    border-bottom: 3px solid #0066ff;
+                    border-radius: 0;
+                }
+
+        /* 優惠卡片 */
+        .coupon-card {
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+
+            .coupon-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            }
+
+        .brand-logo {
+            color: #0066ff;
+            font-size: 28px;
+            letter-spacing: -1px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top px-4">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold brand-logo" href="#">lintrip</a>
+
+            <div class="ms-4 flex-grow-1 d-none d-md-block" style="max-width: 350px;">
+                <div class="input-group border rounded-pill overflow-hidden bg-light">
+                    <span class="input-group-text bg-light border-0"><i class="fas fa-search text-muted"></i></span>
+                    <input type="text" class="form-control bg-light border-0 shadow-none" placeholder="想去哪裡？搜尋目的地或飯店">
+                </div>
+            </div>
+
+            <div class="ms-auto d-flex align-items-center gap-4 text-secondary fw-medium" style="font-size: 14px;">
+                <span class="cursor-pointer">應用程式</span>
+                <span class="cursor-pointer">列出房源</span>
+                <span><i class="fas fa-globe me-1"></i>TWD</span>
+                <span class="cursor-pointer">客服中心</span>
+                <button class="btn btn-outline-primary btn-sm rounded-pill px-3">登入 / 註冊</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sidebar">
+        <div class="sidebar-item active"><i class="fas fa-hotel"></i>飯店</div>
+        <div class="sidebar-item"><i class="fas fa-plane"></i>航班</div>
+        <div class="sidebar-item"><i class="fas fa-train"></i>火車</div>
+        <div class="sidebar-item"><i class="fas fa-car"></i>租車</div>
+        <div class="sidebar-item"><i class="fas fa-ticket-alt"></i>玩樂</div>
+        <div class="sidebar-item"><i class="fas fa-suitcase"></i>機+酒</div>
+    </div>
+
+    <main class="main-content">
+        <div class="container-xl">
+
+            <div class="hero-banner shadow-sm">
+                <h1 class="fw-bold mb-3">在 lintrip 開啟您的下一段旅程</h1>
+                <div class="d-flex gap-4 fs-6">
+                    <span><i class="fas fa-shield-halved me-2"></i>安心預訂保障</span>
+                    <span><i class="fas fa-tags me-2"></i>會員專屬優惠</span>
+                    <span><i class="fas fa-headset me-2"></i>24/7 全天候客服</span>
+                </div>
+            </div>
+
+            <div class="search-container mx-auto" style="max-width: 1000px;">
+                <ul class="nav search-nav-tabs">
+                    <li class="nav-item"><a class="nav-link active" href="#"><i class="fas fa-hotel me-2"></i>飯店和民宿</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-plane me-2"></i>航班</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-train me-2"></i>火車</a></li>
+                </ul>
+
+                <div class="row g-3">
+                    <div class="col-lg-4">
+                        <label class="small text-muted mb-1 fw-bold">目的地</label>
+                        <div class="input-group border rounded p-1">
+                            <span class="input-group-text bg-white border-0"><i class="fas fa-location-dot text-primary"></i></span>
+                            <input type="text" class="form-control border-0 shadow-none" placeholder="輸入城市、景點或飯店名稱">
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <label class="small text-muted mb-1 fw-bold">入住 - 退房</label>
+                        <div class="input-group border rounded p-1">
+                            <span class="input-group-text bg-white border-0"><i class="fas fa-calendar-alt text-primary"></i></span>
+                            <input type="text" class="form-control border-0 shadow-none" value="12月23日 - 12月24日">
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <label class="small text-muted mb-1 fw-bold">人數與客房</label>
+                        <div class="input-group border rounded p-1">
+                            <span class="input-group-text bg-white border-0"><i class="fas fa-user text-primary"></i></span>
+                            <select class="form-select border-0 shadow-none">
+                                <option>1 間客房, 2 位成人</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 d-flex align-items-end">
+                        <button class="btn btn-primary w-100 py-3 fw-bold rounded shadow-sm">搜尋</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5 g-4">
+                <div class="col-md-4">
+                    <div class="overflow-hidden rounded-4 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=600&q=80" class="img-fluid" alt="rewards">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="overflow-hidden rounded-4 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109c0f2?auto=format&fit=crop&w=600&q=80" class="img-fluid" alt="travel">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="overflow-hidden rounded-4 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format&fit=crop&w=600&q=80" class="img-fluid" alt="explore">
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between mt-5 mb-3">
+                <h4 class="fw-bold m-0">lintrip 新用戶專屬優惠</h4>
+                <a href="#" class="text-primary text-decoration-none small">查看全部 <i class="fas fa-chevron-right ms-1"></i></a>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <div class="coupon-card border-start border-primary border-4">
+                        <div>
+                            <div class="fw-bold text-dark">五折優惠券</div>
+                            <div class="text-muted small">全球機場接送</div>
+                        </div>
+                        <button class="btn btn-sm btn-primary px-3 rounded-pill">領取</button>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="coupon-card border-start border-danger border-4">
+                        <div>
+                            <div class="fw-bold text-dark">NT$ 200 折扣</div>
+                            <div class="text-muted small">首單景點門票</div>
+                        </div>
+                        <button class="btn btn-sm btn-primary px-3 rounded-pill">領取</button>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="coupon-card border-start border-success border-4">
+                        <div>
+                            <div class="fw-bold text-dark">八折限定</div>
+                            <div class="text-muted small">精選品牌飯店</div>
+                        </div>
+                        <button class="btn btn-sm btn-primary px-3 rounded-pill">領取</button>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="coupon-card border-start border-warning border-4">
+                        <div>
+                            <div class="fw-bold text-dark">免手續費</div>
+                            <div class="text-muted small">指定火車線路</div>
+                        </div>
+                        <button class="btn btn-sm btn-primary px-3 rounded-pill">領取</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
